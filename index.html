@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b18">
+  <meta name="description" content="Find out how well you really know me.">
+  <title>How Well Do You Know Me?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Quiz home"><span class="brand-mark">✦</span> THE INNER CIRCLE</a>
+      <span class="top-note">A little test of how well you know me</span>
+    </header>
+
+    <section id="landing" class="screen landing-screen">
+      <div class="hero-card glass">
+        <div class="portrait-wrap"><img id="profile-image" src="assets/me.png" alt="Profile portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="portrait-fallback">✦</div></div>
+        <p class="eyebrow">THE ULTIMATE FRIEND TEST</p>
+        <h1>How well do<br><em>you know me?</em></h1>
+        <p class="hero-copy">15 questions. A few memories. One chance to prove you're paying attention.</p>
+        <form id="start-form" class="start-form">
+          <label for="nickname">What should I call you?</label>
+          <input id="nickname" name="nickname" maxlength="30" minlength="1" autocomplete="nickname" placeholder="Enter your nickname" required>
+          <button class="button button-primary" type="submit">Let's find out <span>→</span></button>
+          <p id="start-error" class="message error" role="alert"></p>
+        </form>
+        <div class="hero-meta"><span>✦ 15 QUESTIONS</span><span>✦ NO TIME LIMIT</span><span>✦ JUST FOR FUN</span></div>
+      </div>
+      <div class="landing-bottom"><span>MADE FOR THE PEOPLE WHO KNOW ME BEST</span><span>01 / 03</span></div>
+    </section>
+
+    <section id="quiz" class="screen hidden">
+      <div class="quiz-heading"><div><p class="eyebrow">THE FRIENDSHIP CHECK</p><h2>Let's see what<br><em>you remember.</em></h2></div><div class="step-count"><strong id="step-number">01</strong><span> / 15</span></div></div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <article class="question-card glass">
+        <div class="question-banner" id="question-banner"><span class="banner-label">QUESTION <b id="banner-number">01</b></span></div>
+        <div class="question-content">
+          <div class="question-meta"><span id="question-type">THE DETAILS</span><span id="question-counter">01 OF 15</span></div>
+          <h3 id="question-text"></h3>
+          <p id="question-hint" class="question-hint"></p>
+          <div id="answer-area" class="answer-area"></div>
+          <p id="answer-error" class="message error" role="alert"></p>
+        </div>
+      </article>
+      <div class="quiz-controls"><button id="back-button" class="button button-quiet" type="button">← Back</button><button id="next-button" class="button button-primary" type="button">Next question <span>→</span></button></div>
+      <p class="privacy-note">Your answers are only submitted when you finish.</p>
+    </section>
+
+    <section id="results" class="screen hidden">
+      <div class="results-header"><p class="eyebrow">THE VERDICT IS IN</p><h2>Well, well,<br><em>look at you.</em></h2></div>
+      <div class="score-card glass">
+        <div class="score-ring"><div><strong id="score-number">0</strong><span> / 10</span></div></div>
+        <div><p class="eyebrow">YOUR SCORE</p><h3 id="result-title">Quiz complete!</h3><p id="result-copy"></p></div>
+      </div>
+      <div class="result-actions"><button id="review-toggle" class="button button-secondary" type="button">Review my answers</button><button id="leaderboard-toggle" class="button button-primary" type="button">View leaderboard →</button></div>
+      <section id="review-section" class="glass review-section hidden"><div class="section-heading"><div><p class="eyebrow">THE FULL BREAKDOWN</p><h3>Your answers</h3></div><span class="subtle">15 QUESTIONS</span></div><div id="review-list" class="review-list"></div></section>
+      <section id="leaderboard-section" class="glass leaderboard-section hidden"><div class="section-heading"><div><p class="eyebrow">THE INNER CIRCLE</p><h3>Leaderboard</h3></div><button id="refresh-leaderboard" class="text-button" type="button">↻ Refresh</button></div><p class="leaderboard-note">Tap a nickname to see their submitted answers.</p><div id="leaderboard-list" class="leaderboard-list"><div class="loading"><span class="spinner"></span> Loading leaderboard…</div></div></section>
+      <button id="play-again" class="button button-quiet restart-button" type="button">← Take the quiz again</button>
+    </section>
+
+    <footer class="footer"><span>✦ THE INNER CIRCLE</span><span>MADE WITH A LITTLE CURIOSITY</span></footer>
+  </main>
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card glass"><button id="modal-close" class="modal-close" aria-label="Close" type="button">×</button><p class="eyebrow">SUBMISSION DETAILS</p><h3 id="modal-title"></h3><p id="modal-score" class="modal-score"></p><div id="modal-answers" class="review-list"></div></div></div>
+  <script src="config.js"></script><script src="profile.js"></script><script src="questions.js"></script><script src="script.js"></script>
+</body>
+</html>
